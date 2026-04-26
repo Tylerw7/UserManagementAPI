@@ -1,0 +1,85 @@
+@UserManagementAPI_HostAddress = http://localhost:5156
+
+GET {{UserManagementAPI_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
+GET http://localhost:5156/users
+
+###
+GET http://localhost:5156/users/2
+
+###
+POST http://localhost:5156/users
+Content-Type: application/json
+
+{
+    "Name": "Tyler",
+    "Email": "tyler@test.com"
+}
+
+###
+PUT http://localhost:5156/users/3
+Content-Type: application/json
+
+{
+    "Name": "Tyler Wettach",
+    "Email": "tyler@test.com"
+}
+
+###
+Delete http://localhost:5156/users/3
+
+
+### Test Valid Token
+GET http://localhost:5156/users
+Authorization: valid-token
+
+###
+
+### Test Invalid Token
+GET http://localhost:5156/users
+Authorization: invalid-token
+
+###
+
+### Test Missing Token
+GET http://localhost:5156/users
+
+###
+
+### Test Unhandled Exception
+GET http://localhost:5156/throw
+Authorization: valid-token
+
+###
+
+### Test Create User with Valid Token
+POST http://localhost:5156/users
+Content-Type: application/json
+Authorization: valid-token
+
+{
+    "Name": "Precious",
+    "Email": "tyler@test.com"
+}
+
+###
+
+### Test Update User with Valid Token
+PUT http://localhost:5156/users/3
+Content-Type: application/json
+Authorization: valid-token
+
+{
+    "Name": "Tyler Wettach",
+    "Email": "tyler@test.com"
+}
+
+###
+
+### Test Delete User with Valid Token
+DELETE http://localhost:5156/users/3
+Authorization: valid-token
+
+
