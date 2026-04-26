@@ -10,6 +10,7 @@ var app = builder.Build();
 
 // ------- Middleware ------ //
 
+// ERROR HANDLING
 app.Use(async (context, next) =>
 {
     try
@@ -33,7 +34,7 @@ app.Use(async (context, next) =>
 });
 
 
-
+// AUTHORIZATION
 app.Use(async (context, next) =>
 {
     // Check if the Authorization header is present
@@ -63,7 +64,7 @@ bool IsValidToken(string token)
     return token == "valid-token";
 }
 
-
+// LOGGING
 app.Use(async (context, next) =>
 {
     // Log the HTTP method and request path
